@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수모형 — 덧셈·뺄셈·곱셈·나눗셈</title>
+<meta name="description" content="일·십·백·천 모형을 놓고, 묶고, 풀고, 나누며 덧셈·뺄셈·곱셈·나눗셈의 원리를 보는 교실용 수모형 판">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="maker_ssam">
+<meta property="og:title" content="수모형 — 덧셈·뺄셈·곱셈·나눗셈">
+<meta property="og:description" content="일·십·백·천 모형을 끌어다 놓고 묶고 풀며 네 연산의 원리를 단계별로 보는 교실용 수모형 판">
+<meta property="og:url" content="https://maker-ssam.github.io/number-blocks/">
+<meta property="og:image" content="https://maker-ssam.github.io/number-blocks/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="수모형 화면 — 일·십·백 모형으로 덧셈을 단계별로 보는 모습">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-op="add" data-mode="watch">
+<header class="top">
+  <h1><span class="logo" aria-hidden="true"><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i></span>수모형</h1>
+  <nav class="tabs" role="tablist" aria-label="연산 고르기">
+    <button class="tab" role="tab" type="button" data-op="free">자유 놓기</button>
+    <button class="tab" role="tab" type="button" data-op="add">덧셈</button>
+    <button class="tab" role="tab" type="button" data-op="sub">뺄셈</button>
+    <button class="tab" role="tab" type="button" data-op="mul">곱셈</button>
+    <button class="tab" role="tab" type="button" data-op="div">나눗셈</button>
+  </nav>
+  <div class="tools">
+    <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="소리 끄기"></button>
+    <button class="iconbtn" id="bigBtn" type="button" aria-pressed="false" title="전자칠판·TV용으로 글자와 모형을 크게">크게</button>
+  </div>
+</header>
+
+<section class="problem" aria-label="문제">
+  <form class="pform" id="pform" autocomplete="off">
+    <input id="inA" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="첫째 수">
+    <span id="opSign" aria-hidden="true">+</span>
+    <input id="inB" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="둘째 수">
+    <button class="go" id="goBtn" type="submit">시작</button>
+    <button class="navbtn" id="clearBtn" type="button">모두 치우기</button>
+    <button class="navbtn switch" id="autoBtn" type="button" aria-pressed="false" title="같은 모형이 10개가 되면 저절로 묶어 윗자리로 올려요">자동 받아올림 <b>끔</b></button>
+  </form>
+  <div class="examples" id="examples"></div>
+  <div class="divmode" role="group" aria-label="나눗셈 보는 방법">
+    <button type="button" data-dm="share" aria-pressed="true">똑같이 나누기<small>등분제</small></button>
+    <button type="button" data-dm="measure" aria-pressed="false">몇 번 덜어내기<small>포함제</small></button>
+  </div>
+  <div class="modes" role="group" aria-label="보기 방법">
+    <button type="button" data-mode="watch" aria-pressed="true">같이 보기</button>
+    <button type="button" data-mode="try" aria-pressed="false">내가 해 보기</button>
+  </div>
+  <p class="msg" id="msg" role="alert"></p>
+</section>
+
+<main class="stage">
+  <aside class="tray" id="tray" aria-label="모형 상자"></aside>
+  <div class="board" id="board"></div>
+</main>
+
+<footer class="guide" id="guide">
+  <div class="saywrap">
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>
+  <div class="calc" id="calc"></div>
+  <div class="nav">
+    <span class="watchonly stepno" id="stepNo"></span>
+    <button class="watchonly navbtn" id="btnFirst" type="button" aria-label="처음"><span class="ic" aria-hidden="true">↺</span><span class="lb">처음</span></button>
+    <button class="watchonly navbtn" id="btnPrev" type="button" aria-label="이전"><span class="ic" aria-hidden="true">◀</span><span class="lb">이전</span></button>
+    <button class="watchonly navbtn primary" id="btnNext" type="button">다음 단계 ▶</button>
+    <button class="tryonly navbtn" id="btnRetry" type="button">처음부터</button>
+    <button class="tryonly navbtn primary" id="btnCheck" type="button">확인</button>
+  </div>
+</footer>
+
+<div id="overlay" aria-hidden="true"></div>
+<noscript><p class="noscript">이 페이지는 자바스크립트가 켜져 있어야 움직여요.</p></noscript>
+
+<script src="js/blocks.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/board.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/main.js"></script>
+<!-- 방문 집계: Cloudflare Web Analytics(쿠키 없음). 실제 주소에서만 불러와 로컬 미리보기·파일 열기는 세지 않는다 -->
+<script>if(location.hostname==='maker-ssam.github.io'&&window.self===window.top){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "50978c2fd5224087936fd5e326e45675"}');document.body.appendChild(s);}</script>
+</body>
+</html>
